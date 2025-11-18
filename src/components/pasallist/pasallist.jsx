@@ -1,9 +1,8 @@
 import React, { useMemo } from "react";
 import { dataKUHP } from "./Data/dataKUHP.js";
-import BabAccordion from "./BabAccordion/BabAccordion.jsx";
+import BabAccordion from "../BabAccordion/BabAccordion.jsx";
 
 const PasalList = ({ searchTerm }) => {
-  // 1. Filtering Data (Memoized untuk performa)
   const filteredData = useMemo(() => {
     if (!searchTerm) {
       return dataKUHP;
@@ -20,7 +19,6 @@ const PasalList = ({ searchTerm }) => {
     );
   }, [searchTerm]);
 
-  // 2. Pengelompokan Data per Bab
   const groupedByBab = useMemo(() => {
     return filteredData.reduce((acc, item) => {
       (acc[item.bab] = acc[item.bab] || []).push(item);
@@ -30,21 +28,14 @@ const PasalList = ({ searchTerm }) => {
 
   if (searchTerm && filteredData.length === 0) {
     return (
-      <p
-        style={{
-          padding: "20px",
-          textAlign: "center",
-          fontSize: "18px",
-          color: "#007BFF",
-        }}
-      >
+      <p className="pasal-list-empty-message">
         Tidak ada pasal yang cocok dengan kriteria pencarian Anda.
       </p>
     );
   }
 
   return (
-    <div style={{ padding: "20px", backgroundColor: "#F4F4F4" }}>
+    <div className="pasal-list-container">
       {Object.keys(groupedByBab).map((babTitle) => (
         <BabAccordion
           key={babTitle}

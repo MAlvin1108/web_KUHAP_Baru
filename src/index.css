@@ -5,8 +5,8 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-size: 18px; /* Ukuran font dasar yang lebih besar */
-  background-color: #f8f8f8; /* Latar belakang body sedikit abu-abu */
+  font-size: 16px; /* Ukuran font dasar yang lebih cocok untuk HP (sebelumnya 18px) */
+  background-color: #f8f8f8;
 }
 
 code {

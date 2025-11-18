@@ -1,0 +1,141 @@
+/* --- Variabel Warna --- */
+:root {
+  --color-primary: #ffffff;
+  --color-secondary: #007bff;
+  --color-third: #ffa500;
+  --color-background: #f4f4f4;
+  --color-text-dark: #333333;
+  --color-text-medium: #555;
+  --color-text-light: #888;
+}
+
+/* --- App Container & Footer --- */
+.app-container {
+  font-family: Arial, sans-serif;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.app-footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 12px;
+  color: var(--color-text-light);
+}
+
+.header {
+  background-color: var(--color-primary);
+  padding: 20px 5%;
+  border-bottom: 8px solid var(--color-secondary);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header h1 {
+  color: var(--color-secondary);
+  font-size: 28px;
+  margin: 0 0 10px 0;
+  font-weight: 800;
+}
+
+.search-input {
+  font-size: 16px;
+  padding: 10px 12px;
+  width: calc(100% - 24px);
+  border: 2px solid var(--color-secondary);
+  border-radius: 8px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Pasal List Container --- */
+.pasal-list-container {
+  padding: 15px 5%;
+  background-color: var(--color-background);
+}
+
+.pasal-list-empty-message {
+  padding: 15px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--color-secondary);
+}
+
+/* --- Bab Accordion --- */
+.bab-accordion {
+  margin-bottom: 10px;
+  border: 1px solid var(--color-third);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-primary);
+}
+
+.bab-accordion-button {
+  width: 100%;
+  padding: 15px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--color-text-dark);
+  border: none;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: background-color 0.3s;
+}
+
+.bab-accordion-button:hover {
+  background-color: var(--color-third);
+  color: var(--color-primary);
+}
+
+.bab-accordion-button.open {
+  background-color: var(--color-third);
+  color: var(--color-primary);
+}
+
+.bab-accordion-content {
+  padding: 10px 15px;
+  background-color: #f9f9f9;
+  border-top: 1px solid #e0e0e0;
+}
+
+.pasal-item {
+  padding: 10px 0;
+}
+
+.pasal-item-border {
+  border-bottom: 1px solid #eeeeee;
+}
+
+.pasal-title {
+  font-weight: 700;
+  color: var(--color-secondary);
+  font-size: 16px;
+  margin: 0 0 3px 0;
+}
+
+.pasal-inti {
+  font-size: 14px;
+  margin: 0;
+}
+
+.pasal-inti-label {
+  font-weight: 600;
+  color: var(--color-text-medium);
+}
+
+.pasal-bagian {
+  font-size: 12px;
+  color: var(--color-text-light);
+  margin: 3px 0 0 0;
+}
+
+/* Untuk Highlight Text */
+.highlight {
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  font-weight: bold;
+  padding: 1px 3px;
+  border-radius: 3px;
+}
