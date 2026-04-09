@@ -4,7 +4,7 @@ import "./components/styles.css";
 
 const Header = ({ searchTerm, onSearchChange }) => (
   <header className="header">
-    <h1>📘 KUHP Baru (UU No. 1 Tahun 2023)</h1>
+    <h1>📘 KUHAP Baru (UU No. 1 Tahun 2023)</h1>
     <input
       type="text"
       placeholder="Cari Pasal, Bab, atau Intisari..."
@@ -27,7 +27,7 @@ const App = () => {
       </main>
 
       <footer className="app-footer">
-        Data ringkasan dari Buku Kesatu dan Kedua KUHP Baru.
+        Data ringkasan dari Buku KUHAP baru.
       </footer>
     </div>
   );

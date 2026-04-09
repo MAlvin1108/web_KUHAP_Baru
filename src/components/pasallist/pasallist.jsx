@@ -1,21 +1,21 @@
 import React, { useMemo } from "react";
-import { dataKUHP } from "./Data/dataKUHP.js";
+import { dataKUHAP } from "./Data/dataKUHAP.js";
 import BabAccordion from "../BabAccordion/BabAccordion.jsx";
 
 const PasalList = ({ searchTerm }) => {
   const filteredData = useMemo(() => {
     if (!searchTerm) {
-      return dataKUHP;
+      return dataKUHAP;
     }
 
     const lowerCaseSearchTerm = searchTerm.toLowerCase();
 
-    return dataKUHP.filter(
+    return dataKUHAP.filter(
       (item) =>
         item.pasal.toLowerCase().includes(lowerCaseSearchTerm) ||
         item.inti.toLowerCase().includes(lowerCaseSearchTerm) ||
         item.bab.toLowerCase().includes(lowerCaseSearchTerm) ||
-        item.bagian.toLowerCase().includes(lowerCaseSearchTerm)
+        item.bagian.toLowerCase().includes(lowerCaseSearchTerm),
     );
   }, [searchTerm]);
 
