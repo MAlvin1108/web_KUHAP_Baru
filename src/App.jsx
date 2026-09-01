@@ -1,36 +1,28 @@
-import React, { useState } from "react";
-import PasalList from "./components/pasallist/pasallist.jsx";
-import "./components/styles.css";
+import Home from "./components/Home.jsx";
+import BookView from "./components/BookView.jsx";
+import { BOOKS } from "./data/normalize.js";
+import { useHashRoute } from "./hooks/useHashRoute.js";
+import { useTheme } from "./hooks/useTheme.js";
 
-const Header = ({ searchTerm, onSearchChange }) => (
-  <header className="header">
-    <h1>📘 KUHAP Baru (UU No. 1 Tahun 2023)</h1>
-    <input
-      type="text"
-      placeholder="Cari Pasal, Bab, atau Intisari..."
-      value={searchTerm}
-      onChange={(e) => onSearchChange(e.target.value)}
-      className="search-input"
-    />
-  </header>
-);
+function App() {
+  const { route, navigate } = useHashRoute();
+  const { theme, toggleTheme } = useTheme();
 
-const App = () => {
-  const [searchTerm, setSearchTerm] = useState("");
+  const book = route !== "home" ? BOOKS[route] : null;
 
-  return (
-    <div className="app-container">
-      <Header searchTerm={searchTerm} onSearchChange={setSearchTerm} />
+  if (book) {
+    return (
+      <BookView
+        key={book.key}
+        book={book}
+        onBack={() => navigate("home")}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  }
 
-      <main>
-        <PasalList searchTerm={searchTerm} />
-      </main>
-
-      <footer className="app-footer">
-        Data ringkasan dari Buku KUHAP baru.
-      </footer>
-    </div>
-  );
-};
+  return <Home onOpenBook={navigate} theme={theme} onToggleTheme={toggleTheme} />;
+}
 
 export default App;

@@ -1,0 +1,133 @@
+.card {
+  --accent: var(--brass-500);
+  list-style: none;
+  background: var(--glass-fill-01);
+  border: 1px solid var(--glass-border);
+  border-top: 2px solid var(--accent);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.card.maroon {
+  --accent: var(--maroon-400);
+}
+
+.card.emerald {
+  --accent: var(--emerald-400);
+}
+
+.card.expanded {
+  border-color: var(--glass-border-strong);
+}
+
+.trigger {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 1rem 2.75rem 1rem 1.1rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.pasal {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-base);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.breadcrumb {
+  font-size: var(--fs-xs);
+  color: var(--paper-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview {
+  font-family: var(--font-reading);
+  font-size: var(--fs-base);
+  line-height: var(--lh-snug);
+  color: var(--paper-50);
+  opacity: 0.85;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.preview strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.previewHidden {
+  display: none;
+}
+
+.chevron {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  color: var(--paper-muted);
+  transition: transform var(--dur-med) var(--ease-out);
+  flex-shrink: 0;
+}
+
+.expanded .chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+/* Grid-row height trick: animates from 0fr to 1fr for a smooth expand
+   without measuring JS heights. */
+.contentWrap {
+  display: grid;
+  transition: grid-template-rows var(--dur-med) var(--ease-out);
+}
+
+.contentInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.content {
+  font-family: var(--font-reading);
+  font-size: var(--fs-md);
+  line-height: var(--lh-reading);
+  color: var(--ink-text-on-paper);
+  background: var(--glass-fill-reading);
+  margin: 0;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.content strong {
+  font-weight: 700;
+  color: var(--maroon-600);
+}
+
+.card.emerald .content strong {
+  color: var(--emerald-600);
+}
+
+.content mark {
+  background: rgba(139, 46, 60, 0.22);
+}
+
+.card.emerald .content mark {
+  background: rgba(47, 111, 94, 0.22);
+}

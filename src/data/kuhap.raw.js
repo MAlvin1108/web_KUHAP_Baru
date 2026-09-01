@@ -1,4 +1,4 @@
-const ringkasanKUHAP = [
+export const ringkasanKUHAP = [
   {
     bab: "BAB I KETENTUAN UMUM",
     pasal: "Pasal 1",
